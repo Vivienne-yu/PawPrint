@@ -1,0 +1,32 @@
+<resources>
+    <!-- 奶油马卡龙：取自 App 图标的暖象牙底 + 奶油爪印，低饱和暖调，固定浅色 -->
+    <color name="cream">#FBF6EE</color>
+    <color name="cream_deep">#F5EEE2</color>
+    <color name="surface">#FFFFFF</color>
+
+    <color name="primary">#EEDCC0</color>
+    <color name="primary_soft">#FAF3E6</color>
+    <color name="primary_deep">#8B6B46</color>
+    <color name="on_primary">#57432A</color>
+
+    <color name="icon_cream">#CDB290</color>
+    <color name="icon_cream_soft">#DCCBAE</color>
+    <color name="icon_muted">#CEC5B5</color>
+
+    <color name="milk">#EFDDCB</color>
+    <color name="milk_soft">#F9EFE5</color>
+    <color name="on_milk">#6B5540</color>
+
+    <color name="sky">#D6E9EE</color>
+    <color name="mint">#DFE9D5</color>
+    <color name="lemon">#FFF4CE</color>
+
+    <color name="text_primary">#3E362C</color>
+    <color name="text_muted">#8C8073</color>
+    <color name="error">#B4544F</color>
+    <color name="line">#EFE4D3</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- 启动图标底色（与图标本身的暖白底一致，自适应图标无缝） -->
+    <color name="launcher_bg">#FBF5EE</color>
+</resources>

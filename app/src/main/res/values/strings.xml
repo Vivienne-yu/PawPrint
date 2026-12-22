@@ -1,0 +1,225 @@
+<resources>
+    <string name="app_name">爪印</string>
+    <string name="app_subtitle">宠物成长档案</string>
+
+    <string name="tab_home">首页</string>
+    <string name="tab_record">记录</string>
+    <string name="tab_reminder">提醒</string>
+    <string name="tab_mine">我的</string>
+
+    <string name="home_empty_title">今天，从认识它开始</string>
+    <string name="home_empty_desc">登录后就能给第一只宠物建一份档案</string>
+    <string name="home_empty_action">新建档案</string>
+
+    <string name="record_empty_title">还没有成长记录</string>
+    <string name="record_empty_desc">体重、疫苗、照片都会记在这里</string>
+
+    <string name="reminder_empty_title">还没有提醒</string>
+    <string name="reminder_empty_desc">生日、疫苗、驱虫，到点会叫住你</string>
+
+    <string name="mine_empty_title">还没有登录</string>
+    <string name="mine_empty_action">登录 / 注册</string>
+    <string name="mine_logged_out_desc">登录后，档案和记录都跟着账号走</string>
+    <string name="mine_logout">退出登录</string>
+    <string name="mine_logout_done">已退出登录</string>
+    <string name="mine_stat_hint">本机离线可用 · 随时记录它的每一次成长</string>
+    <string name="mine_username_format">@%1$s</string>
+
+    <string name="login_title_login">欢迎回来</string>
+    <string name="login_title_register">第一次来？</string>
+    <string name="login_subtitle_login">用账号登录，档案跟着你走</string>
+    <string name="login_subtitle_register">建个账号，给宠物留一份成长档案</string>
+    <string name="login_hint_username">用户名</string>
+    <string name="login_hint_password">密码</string>
+    <string name="login_hint_nickname">昵称（可不填）</string>
+    <string name="login_action_login">登录</string>
+    <string name="login_action_register">注册并登录</string>
+    <string name="login_switch_to_register">还没有账号？去注册</string>
+    <string name="login_switch_to_login">已有账号？去登录</string>
+    <string name="login_welcome_back">欢迎回来，%1$s</string>
+    <string name="login_register_done">注册成功，欢迎你，%1$s</string>
+    <string name="login_error_empty">用户名和密码都要填</string>
+    <string name="login_working">请稍等…</string>
+    <string name="tip_login_required">先登录，才能给宠物建档</string>
+    <string name="tip_build_soon">建档功能在 M2 开放</string>
+
+    <string name="tip_coming_soon">功能开发中，敬请期待</string>
+
+    <string name="cd_paw">爪印</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_avatar">账号头像</string>
+    <string name="cd_pet_avatar">宠物头像</string>
+
+    <!-- M2：宠物建档、列表与详情 -->
+    <string name="home_pet_count_format">我的毛孩子 · 共 %1$d 只</string>
+    <string name="home_subtitle_warm">点进档案记录成长点滴，生成专属成长卡</string>
+    <string name="home_add_pet">+ 新建档案</string>
+
+    <string name="pet_edit_title_new">新建宠物档案</string>
+    <string name="pet_edit_title_update">编辑宠物档案</string>
+    <string name="pet_edit_avatar_tip">点击设置头像（拍照 / 相册）</string>
+    <string name="pet_edit_avatar_processing">正在压缩处理图片…</string>
+    <string name="pet_edit_hint_name">宠物名字（必填）</string>
+    <string name="pet_edit_label_species">物种</string>
+    <string name="pet_species_cat">猫</string>
+    <string name="pet_species_dog">狗</string>
+    <string name="pet_species_other">其他</string>
+    <string name="pet_edit_hint_breed">品种（如布偶、柯基，可选）</string>
+    <string name="pet_edit_label_gender">性别</string>
+    <string name="pet_gender_unknown">未知</string>
+    <string name="pet_gender_male">公</string>
+    <string name="pet_gender_female">母</string>
+    <string name="pet_edit_hint_birthday">生日（点击选择日期，可选）</string>
+    <string name="pet_edit_hint_weight">当前体重 kg（可选）</string>
+    <string name="pet_edit_save">保存档案</string>
+    <string name="pet_edit_error_name_empty">名字不能为空</string>
+    <string name="pet_edit_error_weight_invalid">体重请输入大于 0 的数字</string>
+    <string name="pet_edit_saved">档案已保存</string>
+    <string name="pet_edit_save_failed">保存失败，请重试</string>
+    <string name="pet_avatar_failed">读取或压缩图片失败，请换一张试试</string>
+    <string name="pet_camera_unavailable">当前设备没有可用的相机应用</string>
+
+    <string name="dialog_avatar_source_title">选择头像来源</string>
+    <string name="dialog_avatar_camera">拍照</string>
+    <string name="dialog_avatar_gallery">从相册选择</string>
+
+    <string name="dialog_perm_title">需要相应权限</string>
+    <string name="dialog_perm_camera_msg">拍摄宠物头像需要使用相机权限，你可以在系统设置中开启后再试。</string>
+    <string name="dialog_perm_gallery_msg">从相册选择宠物头像需要读取图片权限，你可以在系统设置中开启后再试。</string>
+    <string name="dialog_perm_go_settings">去设置</string>
+    <string name="dialog_cancel">取消</string>
+    <string name="dialog_confirm">确定</string>
+
+    <string name="dialog_delete_pet_title">删除宠物档案</string>
+    <string name="dialog_delete_pet_msg">确定要删除「%1$s」的档案吗？它的成长记录和头像文件也会一起清除，无法恢复。</string>
+    <string name="dialog_delete_confirm">删除</string>
+    <string name="pet_deleted">已删除档案</string>
+
+    <string name="pet_detail_title">宠物详情</string>
+    <string name="pet_detail_edit">编辑资料</string>
+    <string name="pet_detail_delete">删除</string>
+    <string name="pet_detail_birthday_format">生日 %1$s</string>
+    <string name="pet_detail_birthday_unset">未填写生日</string>
+    <string name="pet_detail_weight_format">%.1f kg</string>
+    <string name="pet_detail_weight_unset">未记录体重</string>
+    <string name="pet_detail_breed_unset">未填品种</string>
+    <string name="pet_detail_records_title">成长记录时间线</string>
+    <string name="pet_detail_add_record">+ 记一笔</string>
+    <string name="pet_detail_records_empty">还没有成长记录，点右上角「记一笔」开始记录它的变化</string>
+    <string name="pet_detail_not_found">未找到该宠物档案</string>
+
+    <string name="record_type_vaccine">疫苗</string>
+    <string name="record_type_deworm">驱虫</string>
+    <string name="record_type_weight">体重</string>
+    <string name="record_type_vet">就诊</string>
+    <string name="record_type_note">备注</string>
+    <string name="record_dialog_title">新增成长记录</string>
+    <string name="record_dialog_type_label">记录类型</string>
+    <string name="record_dialog_hint_title">标题（如：第 2 针猫三联、例行称重）</string>
+    <string name="record_dialog_hint_value">数值（如体重 kg，可选）</string>
+    <string name="record_dialog_hint_date">日期（点击修改）</string>
+    <string name="record_dialog_hint_note">补充说明（可选）</string>
+    <string name="record_dialog_save">保存记录</string>
+    <string name="record_error_title_empty">记录标题不能为空</string>
+    <string name="record_error_value_invalid">数值请输入有效数字</string>
+    <string name="record_saved">记录已添加</string>
+    <string name="record_deleted">记录已删除</string>
+    <string name="dialog_delete_record_title">删除成长记录</string>
+    <string name="dialog_delete_record_msg">确定要删除「%1$s」这条记录吗？</string>
+    <string name="record_value_weight_format">%.1f kg</string>
+    <string name="record_value_plain_format">%.1f</string>
+    <string name="record_default_weight_title">体重记录</string>
+    <string name="record_list_header_format">全部成长记录 · 共 %1$d 条</string>
+
+    <!-- M3：提醒、后台服务、广播、通知与 JSON 导出 -->
+    <string name="notification_channel_name">宠物健康提醒</string>
+    <string name="notification_channel_desc">疫苗、驱虫、生日等宠物日程到期通知</string>
+    <string name="notification_title_format">爪印提醒 · %1$s</string>
+
+    <string name="network_offline_banner">网络已断开，本地宠物档案仍可离线使用</string>
+    <string name="network_restored_retrying">网络已恢复，正在自动重试会话校验…</string>
+    <string name="network_restored_ok">网络已恢复，已自动重连服务端</string>
+    <string name="network_restored_plain">网络已恢复</string>
+
+    <string name="reminder_add_action">新建提醒</string>
+    <string name="reminder_count_format">我的提醒 · 共 %1$d 条</string>
+    <string name="reminder_need_login">先登录，才能管理宠物提醒</string>
+    <string name="reminder_need_pet">先到首页给宠物建一份档案，再添加提醒</string>
+    <string name="reminder_perm_banner">未开启通知权限，到点无法弹出系统通知</string>
+    <string name="reminder_perm_action">去开启通知</string>
+    <string name="reminder_perm_denied_msg">到期提醒需要通知权限才能在状态栏提醒你，你可以在系统设置中开启通知。</string>
+
+    <string name="reminder_service_running_format">后台守护中 · 已巡检 %1$d 次</string>
+    <string name="reminder_service_stopped_format">后台守护已暂停</string>
+    <string name="reminder_service_unbound">后台守护已暂停</string>
+    <string name="reminder_service_start">开启守护</string>
+    <string name="reminder_service_stop">暂停</string>
+    <string name="reminder_service_started_toast">已启动后台提醒检查服务</string>
+    <string name="reminder_service_stopped_toast">已停止提醒检查服务</string>
+
+    <string name="reminder_type_vaccine">疫苗</string>
+    <string name="reminder_type_deworm">驱虫</string>
+    <string name="reminder_type_birthday">生日</string>
+    <string name="reminder_type_groom">洗护</string>
+    <string name="reminder_type_other">其他</string>
+
+    <string name="reminder_edit_title_new">新建提醒</string>
+    <string name="reminder_edit_title_update">编辑提醒</string>
+    <string name="reminder_edit_pet_label">选择宠物</string>
+    <string name="reminder_edit_type_label">提醒类型</string>
+    <string name="reminder_edit_hint_title">提醒内容（如：猫三联加强针）</string>
+    <string name="reminder_edit_hint_date">提醒日期（点击选择）</string>
+    <string name="reminder_edit_hint_time">提醒时间（点击选择）</string>
+    <string name="reminder_quick_tomorrow">明天 09:00</string>
+    <string name="reminder_quick_one_min">1 分钟后（测试）</string>
+    <string name="reminder_repeat_check">开启周期重复</string>
+    <string name="reminder_repeat_days_hint">重复周期（天，如 30 或 365）</string>
+    <string name="reminder_save">保存提醒</string>
+    <string name="reminder_error_title_empty">提醒内容不能为空</string>
+    <string name="reminder_error_repeat_invalid">重复天数请输入大于 0 的整数</string>
+    <string name="reminder_saved">提醒已保存并开始监听</string>
+    <string name="reminder_deleted">提醒已删除</string>
+    <string name="dialog_delete_reminder_title">删除提醒</string>
+    <string name="dialog_delete_reminder_msg">确定要删除「%1$s」这条提醒吗？</string>
+
+    <string name="reminder_status_repeat_format">每 %1$d 天重复</string>
+    <string name="reminder_status_notified">已提醒</string>
+    <string name="reminder_status_pending">待提醒</string>
+    <string name="reminder_status_disabled">已关闭</string>
+    <string name="reminder_triggered_toast">收到到期提醒：%1$s</string>
+
+    <string name="mine_backup_title">数据备份与迁移</string>
+    <string name="mine_backup_desc">支持将宠物档案、成长记录与提醒安全备份到本地，随时可恢复</string>
+    <string name="mine_backup_btn">导出 JSON 备份</string>
+    <string name="mine_backup_working">正在打包备份…</string>
+    <string name="mine_backup_done_format">JSON 备份完成：%1$d 只宠物 · %2$d 条记录 · %3$d 条提醒</string>
+    <string name="mine_backup_failed">导出失败，请重试</string>
+    <string name="mine_stats_pets_label">守护宠物</string>
+    <string name="mine_stats_records_label">成长记录</string>
+    <string name="mine_stats_reminders_label">健康提醒</string>
+
+    <!-- M4：成长分享卡片、XML 备份、SeekBar 体重输入 -->
+    <string name="pet_detail_share_card">生成成长卡片</string>
+    <string name="card_page_title">成长分享卡片</string>
+    <string name="card_days_prefix">一起走过</string>
+    <string name="card_days_suffix">天</string>
+    <string name="card_weight_chart_title">体重成长曲线</string>
+    <string name="card_weight_empty">记录体重后，这里会画出它的成长曲线</string>
+    <string name="card_recent_records_title">关键成长足迹</string>
+    <string name="card_recent_records_empty">还没有记录，回详情页记下第一笔吧</string>
+    <string name="card_footer_brand">爪印 · 宠物成长档案</string>
+    <string name="card_preview_hint">专属成长纪念海报，可一键保存到系统相册</string>
+    <string name="card_save_to_gallery">保存卡片到相册</string>
+    <string name="card_saved_gallery">成长卡片已保存到相册</string>
+    <string name="card_save_failed">保存失败，请重试</string>
+
+    <string name="pet_edit_seekbar_label_format">滑块微调体重：%1$.1f kg</string>
+    <string name="pet_edit_seekbar_unset">拖动滑块快速设定体重（0.5 – 50.0 kg）</string>
+
+    <string name="mine_xml_export_btn">导出 XML</string>
+    <string name="mine_xml_import_btn">从 XML 恢复</string>
+    <string name="mine_xml_export_done_format">XML 备份完成：%1$d 只宠物 · %2$d 条记录</string>
+    <string name="mine_xml_import_none">暂未找到 XML 备份，请先导出一次</string>
+    <string name="mine_xml_import_done_format">XML 恢复完成：已读取 %1$d 只宠物、%2$d 条记录（新增 %3$d 只）</string>
+    <string name="mine_xml_import_failed">XML 备份解析失败</string>
+</resources>

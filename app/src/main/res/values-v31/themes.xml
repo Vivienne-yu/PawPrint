@@ -1,0 +1,8 @@
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Android 12+ 启动画面：奶白底配白色爪印几乎看不见，改为橘底 -->
+    <style name="Theme.PawPrint" parent="Base.Theme.PawPrint">
+        <item name="android:windowSplashScreenBackground">@color/launcher_bg</item>
+    </style>
+
+</resources>

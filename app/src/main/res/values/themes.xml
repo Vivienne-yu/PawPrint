@@ -1,0 +1,90 @@
+﻿<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.PawPrint" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary_deep</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/primary_soft</item>
+        <item name="colorOnPrimaryContainer">@color/primary_deep</item>
+
+        <item name="colorSecondary">@color/primary_deep</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/primary_soft</item>
+        <item name="colorOnSecondaryContainer">@color/primary_deep</item>
+
+        <item name="colorTertiary">@color/milk</item>
+        <item name="colorOnTertiary">@color/on_milk</item>
+
+        <item name="android:colorBackground">@color/cream</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorSurfaceVariant">@color/cream_deep</item>
+        <item name="colorOnSurfaceVariant">@color/text_muted</item>
+        <item name="colorOutline">@color/line</item>
+
+        <item name="android:statusBarColor">@color/cream</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+        <item name="alertDialogTheme">@style/ThemeOverlay.PawPrint.AlertDialog</item>
+    </style>
+
+    <style name="ThemeOverlay.PawPrint.AlertDialog" parent="ThemeOverlay.AppCompat.Dialog.Alert">
+        <item name="colorPrimary">@color/primary_deep</item>
+        <item name="colorAccent">@color/primary_deep</item>
+    </style>
+
+    <style name="Theme.PawPrint" parent="Base.Theme.PawPrint" />
+
+    <style name="ShapeAppearance.PawPrint.Circle" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- 鐒︾硸妫曞疄蹇冧富鎸夐挳锛氭彁鍗囧叏绔欐搷浣滅劍鐐癸紝鍛婂埆鐏版殫鈥滅鐢ㄦ劅鈥?-->
+    <style name="Widget.PawPrint.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/primary_deep</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="cornerRadius">22dp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 濂惰尪鑹叉煍鍜屾绾ф寜閽?-->
+    <style name="Widget.PawPrint.SoftButton" parent="Widget.Material3.Button.UnelevatedButton">
+        <item name="backgroundTint">@color/primary_soft</item>
+        <item name="android:textColor">@color/primary_deep</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">20dp</item>
+    </style>
+
+    <!-- 鏌斿拰鐧藉簳鍦嗚杈撳叆妗嗭紝淇鑱氱劍鎬佹爣绛惧姣斿害涓嶈冻 -->
+    <style name="Widget.PawPrint.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxBackgroundColor">@color/surface</item>
+        <item name="boxStrokeColor">@color/input_box_stroke</item>
+        <item name="boxStrokeWidth">1dp</item>
+        <item name="boxStrokeWidthFocused">1.5dp</item>
+        <item name="hintTextColor">@color/primary_deep</item>
+        <item name="android:textColorHint">@color/text_muted</item>
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+
+    <!-- 鐜颁唬鑳跺泭椋庢牸 RadioButton锛堝簳灞備繚鎸佹暀鏉?2.3.5 RadioGroup/RadioButton锛?-->
+    <style name="Widget.PawPrint.PillRadio" parent="Widget.AppCompat.CompoundButton.RadioButton">
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/bg_pill_radio</item>
+        <item name="android:textColor">@color/pill_radio_text</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+</resources>
+

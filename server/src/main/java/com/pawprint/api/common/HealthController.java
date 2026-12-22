@@ -1,0 +1,24 @@
+package com.pawprint.api.common;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * 健康检查：用来确认"后端是否活着"，答辩时也方便先给老师看这一屏。
+ */
+@RestController
+public class HealthController {
+
+    @GetMapping("/api/health")
+    public ApiResponse<Map<String, Object>> health() {
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("service", "pawprint-server");
+        data.put("status", "up");
+        data.put("time", LocalDateTime.now().toString());
+        return ApiResponse.ok(data);
+    }
+}
