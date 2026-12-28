@@ -11,6 +11,10 @@ public class Pet {
 
     public long id;
     public long ownerId;
+    public long remoteId;
+    public String shareCode;
+    public boolean isShared;
+    public int memberCount = 1;
     public String name;
     public String species;
     public String breed;

@@ -3,6 +3,9 @@
     <external-files-path
         name="avatars"
         path="Pictures/avatars/" />
+    <external-files-path
+        name="albums"
+        path="Pictures/albums/" />
     <files-path
         name="avatars_internal"
         path="avatars/" />

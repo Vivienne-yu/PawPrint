@@ -13,6 +13,8 @@ public class PetRecord {
 
     public long id;
     public long petId;
+    public long remoteId;
+    public String authorName;
     public int type;
     public String title;
     public String note;

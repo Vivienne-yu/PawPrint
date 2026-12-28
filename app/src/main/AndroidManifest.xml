@@ -61,6 +61,15 @@
             android:name=".ui.card.GrowthCardActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.album.PetAlbumActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.album.PhotoDetailActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
         <service
             android:name=".service.ReminderService"
             android:exported="false" />

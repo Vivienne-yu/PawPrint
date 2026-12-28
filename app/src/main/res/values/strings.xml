@@ -43,7 +43,6 @@
     <string name="tip_login_required">先登录，才能给宠物建档</string>
     <string name="tip_build_soon">建档功能在 M2 开放</string>
 
-    <string name="tip_coming_soon">功能开发中，敬请期待</string>
 
     <string name="cd_paw">爪印</string>
     <string name="cd_back">返回</string>
@@ -114,15 +113,18 @@
     <string name="record_type_vet">就诊</string>
     <string name="record_type_note">备注</string>
     <string name="record_dialog_title">新增成长记录</string>
+    <string name="record_dialog_title_edit">编辑成长记录</string>
     <string name="record_dialog_type_label">记录类型</string>
     <string name="record_dialog_hint_title">标题（如：第 2 针猫三联、例行称重）</string>
     <string name="record_dialog_hint_value">数值（如体重 kg，可选）</string>
     <string name="record_dialog_hint_date">日期（点击修改）</string>
     <string name="record_dialog_hint_note">补充说明（可选）</string>
     <string name="record_dialog_save">保存记录</string>
+    <string name="record_dialog_save_edit">保存修改</string>
     <string name="record_error_title_empty">记录标题不能为空</string>
     <string name="record_error_value_invalid">数值请输入有效数字</string>
     <string name="record_saved">记录已添加</string>
+    <string name="record_updated">记录已修改</string>
     <string name="record_deleted">记录已删除</string>
     <string name="dialog_delete_record_title">删除成长记录</string>
     <string name="dialog_delete_record_msg">确定要删除「%1$s」这条记录吗？</string>
@@ -222,4 +224,84 @@
     <string name="mine_xml_import_none">暂未找到 XML 备份，请先导出一次</string>
     <string name="mine_xml_import_done_format">XML 恢复完成：已读取 %1$d 只宠物、%2$d 条记录（新增 %3$d 只）</string>
     <string name="mine_xml_import_failed">XML 备份解析失败</string>
+
+    <!-- 成长徽章系统 -->
+    <string name="badge_dialog_banner_new">解锁成长徽章</string>
+    <string name="badge_dialog_banner_owned">已点亮成长徽章</string>
+    <string name="badge_dialog_confirm">开心收下</string>
+    <string name="badge_dialog_close">我知道了</string>
+    <string name="badge_dialog_total_format">当前已累计完成 %1$d 次成长记录</string>
+    <string name="badge_dialog_unlocked_at_format">解锁于 %1$s · 累计记录 %2$d 次</string>
+    <string name="mine_badge_title">成长徽章墙</string>
+    <string name="mine_badge_progress_format">已解锁 %1$d / %2$d 枚</string>
+    <string name="mine_badge_next_format">再记录 %1$d 次即可解锁「%2$s」</string>
+    <string name="mine_badge_all_done">全部 4 枚成长徽章已集齐，真棒！</string>
+    <string name="mine_badge_locked_toast">再记 %1$d 次成长记录即可解锁「%2$s」</string>
+
+    <!-- 宠物相册与留言 -->
+    <string name="pet_detail_album">宠物相册</string>
+    <string name="album_title_default">宠物相册</string>
+    <string name="album_title_format">%1$s 的相册</string>
+    <string name="album_count_format">共 %1$d 张照片</string>
+    <string name="album_add_photo">+ 传照片</string>
+    <string name="album_empty_title">相册还是空的</string>
+    <string name="album_empty_desc">拍一张或从相册挑选它的可爱瞬间，还能在每张照片下写留言</string>
+    <string name="album_empty_action">上传第一张照片</string>
+    <string name="album_pick_source_title">上传照片到相册</string>
+    <string name="album_photo_processing">正在压缩处理照片…</string>
+    <string name="album_photo_failed">读取照片失败，请重试</string>
+    <string name="album_caption_title">给照片加一句说明（可选）</string>
+    <string name="album_caption_hint">例如：今天晒太阳睡着啦</string>
+    <string name="album_caption_save">上传照片</string>
+    <string name="album_photo_uploaded">照片已添加到相册</string>
+    <string name="album_delete_title">删除照片</string>
+    <string name="album_delete_msg">删除后这张照片和下面的留言都会一并移除，确定吗？</string>
+    <string name="album_photo_deleted">照片已删除</string>
+    <string name="photo_detail_title">照片详情</string>
+    <string name="photo_meta_format">由 %1$s 上传 · %2$s</string>
+    <string name="photo_comments_empty_header">照片留言</string>
+    <string name="photo_comments_header_format">照片留言 · 共 %1$d 条</string>
+    <string name="photo_comments_empty_tip">还没有留言，在下面写一句此刻的心情吧</string>
+    <string name="photo_comment_hint">给这张照片留句话吧…</string>
+    <string name="photo_comment_send">发送</string>
+    <string name="photo_comment_empty_error">先输入留言内容再发送</string>
+    <string name="photo_comment_delete_title">删除留言</string>
+    <string name="photo_comment_delete_msg">确定删除这条留言吗？</string>
+
+    <!-- 共享养宠与变更日志 -->
+    <string name="home_join_shared_btn">输入 6 位邀请码 · 加入共享宠物</string>
+    <string name="home_join_shared_short">邀请码</string>
+    <string name="shared_join_title">加入共享养宠</string>
+    <string name="shared_join_desc">输入好友生成的 6 位邀请码，即可共同管理同一只宠物的档案、记录与相册</string>
+    <string name="shared_join_code_hint">请输入 6 位邀请码（如 AB3K9P）</string>
+    <string name="shared_join_confirm">立即加入</string>
+    <string name="shared_join_empty_error">请输入 6 位邀请码</string>
+    <string name="shared_joining_tip">正在核验邀请码并同步宠物数据…</string>
+    <string name="shared_join_success">已加入共享养宠，数据同步完成！</string>
+    <string name="shared_join_failed">加入共享失败，请确认 8090 后端已启动且邀请码正确</string>
+    <string name="shared_bar_off_title">共享养宠 · 邀请好友一起养</string>
+    <string name="shared_bar_off_desc">开启后生成 6 位邀请码，双方修改记录与相册双向同步</string>
+    <string name="shared_bar_enable_btn">开启共享</string>
+    <string name="shared_bar_on_title_format">共享养宠中（%1$d人）· 邀请码 %2$s</string>
+    <string name="shared_bar_on_desc">点击查看邀请码、共养成员与全部修改记录</string>
+    <string name="shared_bar_latest_format">最近动态：%1$s %2$s</string>
+    <string name="shared_bar_view_btn">查看动态</string>
+    <string name="shared_enable_title">开启共享养宠</string>
+    <string name="shared_enable_msg">开启后，「%1$s」的档案、成长记录、相册与留言将同步到服务端，并生成专属 6 位邀请码给好友加入，确定开启吗？</string>
+    <string name="shared_enable_confirm">立即开启</string>
+    <string name="shared_enabling_tip">正在同步档案并生成邀请码…</string>
+    <string name="shared_sync_failed">同步失败，请确认本机 8090 后端服务已启动</string>
+    <string name="shared_panel_title">共享养宠与协作动态</string>
+    <string name="shared_code_label">6 位共享邀请码（发给好友在首页输入）</string>
+    <string name="shared_copy_code">复制邀请码</string>
+    <string name="shared_code_copied">已复制邀请码：%1$s</string>
+    <string name="shared_members_format">共同养宠成员（%1$d人）：%2$s</string>
+    <string name="shared_members_loading">正在同步共同养宠成员…</string>
+    <string name="shared_activity_section_title">谁修改了什么（协作动态）</string>
+    <string name="shared_activity_empty">还没有协作动态</string>
+
+    <string name="dialog_delete_shared_pet_msg">「%1」是共享宠物。删除将退出共享（如果你是开启共享的人，将关闭共享、所有成员都看不到），本地档案、记录和相册也会一起清除，无法恢复。确定吗？</string>
+    <string name="shared_saved_local_pending">已存本地，联网后自动同步</string>
+    <string name="shared_delete_local_only">已在本机删除，联网同步后可能恢复</string>
+    <string name="shared_leave_failed">退出共享失败，请确认后端已启动后再试</string>
 </resources>

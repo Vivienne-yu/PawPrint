@@ -20,15 +20,19 @@ import com.pawprint.archive.data.ApiClient;
 import com.pawprint.archive.data.JsonBackupExporter;
 import com.pawprint.archive.data.SessionManager;
 import com.pawprint.archive.data.XmlBackupManager;
+import com.pawprint.archive.data.db.BadgeDao;
 import com.pawprint.archive.data.db.DbExecutor;
 import com.pawprint.archive.data.db.PetDao;
 import com.pawprint.archive.data.db.RecordDao;
 import com.pawprint.archive.data.db.ReminderDao;
+import com.pawprint.archive.data.model.GrowthBadge;
 import com.pawprint.archive.data.model.Pet;
 import com.pawprint.archive.data.model.PetRecord;
 import com.pawprint.archive.data.model.Reminder;
 import com.pawprint.archive.databinding.FragmentMineBinding;
 import com.pawprint.archive.ui.auth.LoginActivity;
+import com.pawprint.archive.ui.badge.BadgeMedalView;
+import com.pawprint.archive.ui.badge.BadgeUnlockDialog;
 
 import java.io.File;
 import java.lang.ref.WeakReference;
@@ -112,17 +116,77 @@ public class MineFragment extends Fragment {
         long ownerId = session.userId();
         DbExecutor.run(() -> {
             int pets = new PetDao(appCtx).countByOwner(ownerId);
-            int records = new RecordDao(appCtx).queryAllByOwner(ownerId).size();
+            int records = new RecordDao(appCtx).countByOwner(ownerId);
             int reminders = new ReminderDao(appCtx).queryAllByOwner(ownerId).size();
-            return new int[]{pets, records, reminders};
-        }, counts -> {
-            if (!isAdded() || binding == null || counts == null) {
+            BadgeDao badgeDao = new BadgeDao(appCtx);
+            // 兼容老用户已有记录：补发已达标但尚未落表的徽章（不在「我的」页强制弹窗）
+            badgeDao.checkAndUnlock(ownerId, records);
+            Map<String, Long> unlockedMap = badgeDao.queryUnlockedMap(ownerId);
+            return new OverviewData(pets, records, reminders, unlockedMap);
+        }, data -> {
+            if (!isAdded() || binding == null || data == null) {
                 return;
             }
-            binding.txtStatPets.setText(String.valueOf(counts[0]));
-            binding.txtStatRecords.setText(String.valueOf(counts[1]));
-            binding.txtStatReminders.setText(String.valueOf(counts[2]));
+            binding.txtStatPets.setText(String.valueOf(data.pets));
+            binding.txtStatRecords.setText(String.valueOf(data.records));
+            binding.txtStatReminders.setText(String.valueOf(data.reminders));
+            renderBadgeWall(data.records, data.unlockedMap);
         });
+    }
+
+    private void renderBadgeWall(int totalRecords, Map<String, Long> unlockedMap) {
+        List<GrowthBadge> all = GrowthBadge.allBadges();
+        View[] containers = new View[]{
+                binding.itemBadge0, binding.itemBadge1, binding.itemBadge2, binding.itemBadge3
+        };
+        BadgeMedalView[] medals = new BadgeMedalView[]{
+                binding.medalBadge0, binding.medalBadge1, binding.medalBadge2, binding.medalBadge3
+        };
+        android.widget.TextView[] names = new android.widget.TextView[]{
+                binding.nameBadge0, binding.nameBadge1, binding.nameBadge2, binding.nameBadge3
+        };
+        android.widget.TextView[] subs = new android.widget.TextView[]{
+                binding.subBadge0, binding.subBadge1, binding.subBadge2, binding.subBadge3
+        };
+
+        int unlockedCount = 0;
+        GrowthBadge nextTarget = null;
+        for (int i = 0; i < all.size() && i < 4; i++) {
+            GrowthBadge b = all.get(i);
+            Long unlockedAt = unlockedMap.get(b.key);
+            boolean isUnlocked = (unlockedAt != null);
+            if (isUnlocked) {
+                unlockedCount++;
+            } else if (nextTarget == null) {
+                nextTarget = b;
+            }
+            medals[i].setBadge(b, isUnlocked);
+            names[i].setText(b.name);
+            names[i].setAlpha(isUnlocked ? 1f : 0.55f);
+            subs[i].setText(b.targetCount + "次");
+            long ts = unlockedAt != null ? unlockedAt : 0L;
+            containers[i].setOnClickListener(v -> {
+                if (isUnlocked) {
+                    BadgeUnlockDialog.showPreview(requireActivity(), b, ts, totalRecords);
+                } else {
+                    int remain = Math.max(1, b.targetCount - totalRecords);
+                    Toast.makeText(
+                            requireContext(),
+                            getString(R.string.mine_badge_locked_toast, remain, b.name),
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
+            });
+        }
+
+        binding.txtBadgeCount.setText(getString(R.string.mine_badge_progress_format, unlockedCount, all.size()));
+        if (nextTarget == null) {
+            binding.txtBadgeNextHint.setText(R.string.mine_badge_all_done);
+        } else {
+            int remain = Math.max(1, nextTarget.targetCount - totalRecords);
+            binding.txtBadgeNextHint.setText(
+                    getString(R.string.mine_badge_next_format, remain, nextTarget.name));
+        }
     }
 
     @SuppressWarnings("deprecation")
@@ -343,6 +407,20 @@ public class MineFragment extends Fragment {
                 f.binding.progressExport.setVisibility(View.GONE);
                 Toast.makeText(f.requireContext(), R.string.mine_backup_failed, Toast.LENGTH_SHORT).show();
             }
+        }
+    }
+
+    private static final class OverviewData {
+        final int pets;
+        final int records;
+        final int reminders;
+        final Map<String, Long> unlockedMap;
+
+        OverviewData(int pets, int records, int reminders, Map<String, Long> unlockedMap) {
+            this.pets = pets;
+            this.records = records;
+            this.reminders = reminders;
+            this.unlockedMap = unlockedMap;
         }
     }
 

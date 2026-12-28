@@ -74,7 +74,12 @@ public class RecordListAdapter extends BaseAdapter {
 
         PetRecord record = items.get(position);
         holder.txtType.setText(formatType(context, record.type));
-        holder.txtDate.setText(dateFormat.format(new Date(record.happenAt)));
+        String dateStr = dateFormat.format(new Date(record.happenAt));
+        if (!TextUtils.isEmpty(record.authorName)) {
+            holder.txtDate.setText(record.authorName + " · " + dateStr);
+        } else {
+            holder.txtDate.setText(dateStr);
+        }
         holder.txtTitle.setText(record.title);
 
         // 左侧真实时间轴连线：首条隐去上半段，末条隐去下半段，并按类型着色圆点

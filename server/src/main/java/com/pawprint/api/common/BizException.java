@@ -20,6 +20,10 @@ public class BizException extends RuntimeException {
         return new BizException(401, message);
     }
 
+    public static BizException notFound(String message) {
+        return new BizException(404, message);
+    }
+
     public static BizException conflict(String message) {
         return new BizException(409, message);
     }

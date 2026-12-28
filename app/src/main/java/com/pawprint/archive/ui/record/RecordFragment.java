@@ -51,6 +51,7 @@ public class RecordFragment extends Fragment {
             PetRecord record = adapter.getItem(position);
             Intent intent = new Intent(requireContext(), PetDetailActivity.class);
             intent.putExtra(PetDetailActivity.EXTRA_PET_ID, record.petId);
+            intent.putExtra(PetDetailActivity.EXTRA_EDIT_RECORD_ID, record.id);
             startActivity(intent);
         });
         return binding.getRoot();

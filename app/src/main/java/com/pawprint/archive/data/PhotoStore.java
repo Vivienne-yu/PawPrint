@@ -30,7 +30,9 @@ import java.io.InputStream;
 public final class PhotoStore {
 
     private static final String DIR_AVATARS = "avatars";
+    private static final String DIR_ALBUMS = "albums";
     private static final int MAX_EDGE_PX = 800;
+    private static final int ALBUM_MAX_EDGE_PX = 1080;
     private static final int JPEG_QUALITY = 85;
 
     /** 列表缩略图内存缓存（约 4MB），避免 ListView 滑动重复解码。 */
@@ -57,6 +59,42 @@ public final class PhotoStore {
         return dir;
     }
 
+    public static File getAlbumsDir(Context context) {
+        File base = context.getExternalFilesDir(Environment.DIRECTORY_PICTURES);
+        if (base == null) {
+            base = context.getFilesDir();
+        }
+        File dir = new File(base, DIR_ALBUMS);
+        if (!dir.exists()) {
+            //noinspection ResultOfMethodCallIgnored
+            dir.mkdirs();
+        }
+        return dir;
+    }
+
+    /** 将字节流直接落盘到相册缓存目录（供共享照片下载后本地缓存）。 */
+    public static String saveAlbumBytes(Context context, byte[] bytes, String fileName) throws IOException {
+        if (bytes == null || bytes.length == 0) {
+            return null;
+        }
+        File out = new File(getAlbumsDir(context), fileName);
+        try (FileOutputStream fos = new FileOutputStream(out)) {
+            fos.write(bytes);
+            fos.flush();
+        }
+        return out.getAbsolutePath();
+    }
+
+    /** 压缩并保存相册照片（最高 1080px，JPEG 85，落盘 Pictures/albums/）。 */
+    public static String compressAlbumFromUri(Context context, Uri sourceUri) throws IOException {
+        return compressFromUriToDir(context, sourceUri, getAlbumsDir(context), "album_", ALBUM_MAX_EDGE_PX);
+    }
+
+    /** 压缩相机拍下的相册照片并清理原临时文件。 */
+    public static String compressAlbumFromFile(Context context, File rawFile) throws IOException {
+        return compressFromFileToDir(context, rawFile, getAlbumsDir(context), "album_", ALBUM_MAX_EDGE_PX);
+    }
+
     public static File createCameraTempFile(Context context) {
         return new File(getAvatarsDir(context), "camera_tmp_" + System.currentTimeMillis() + ".jpg");
     }
@@ -69,6 +107,14 @@ public final class PhotoStore {
      * 压缩相册 Uri 指向的图片并保存到应用私有 avatars 目录。
      */
     public static String compressAndSaveFromUri(Context context, Uri sourceUri) throws IOException {
+        return compressFromUriToDir(context, sourceUri, getAvatarsDir(context), "pet_", MAX_EDGE_PX);
+    }
+
+    private static String compressFromUriToDir(Context context,
+                                               Uri sourceUri,
+                                               File targetDir,
+                                               String prefix,
+                                               int maxEdge) throws IOException {
         if (sourceUri == null) {
             return null;
         }
@@ -88,7 +134,7 @@ public final class PhotoStore {
 
         // 第二步：按目标最长边计算采样率
         BitmapFactory.Options decodeOpts = new BitmapFactory.Options();
-        decodeOpts.inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, MAX_EDGE_PX, MAX_EDGE_PX);
+        decodeOpts.inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, maxEdge, maxEdge);
         decodeOpts.inPreferredConfig = Bitmap.Config.RGB_565;
 
         Bitmap sampled;
@@ -103,13 +149,21 @@ public final class PhotoStore {
         }
 
         int rotation = readExifRotationFromUri(context, sourceUri);
-        return saveNormalizedBitmap(context, sampled, rotation);
+        return saveNormalizedBitmap(targetDir, prefix, maxEdge, sampled, rotation);
     }
 
     /**
      * 压缩相机拍下的原始临时文件并落盘，成功后删除原临时文件。
      */
     public static String compressAndSaveFromFile(Context context, File rawFile) throws IOException {
+        return compressFromFileToDir(context, rawFile, getAvatarsDir(context), "pet_", MAX_EDGE_PX);
+    }
+
+    private static String compressFromFileToDir(Context context,
+                                                File rawFile,
+                                                File targetDir,
+                                                String prefix,
+                                                int maxEdge) throws IOException {
         if (rawFile == null || !rawFile.exists() || rawFile.length() == 0) {
             return null;
         }
@@ -124,7 +178,7 @@ public final class PhotoStore {
         }
 
         BitmapFactory.Options decodeOpts = new BitmapFactory.Options();
-        decodeOpts.inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, MAX_EDGE_PX, MAX_EDGE_PX);
+        decodeOpts.inSampleSize = calculateInSampleSize(bounds.outWidth, bounds.outHeight, maxEdge, maxEdge);
         decodeOpts.inPreferredConfig = Bitmap.Config.RGB_565;
 
         Bitmap sampled = BitmapFactory.decodeFile(rawPath, decodeOpts);
@@ -134,12 +188,16 @@ public final class PhotoStore {
         }
 
         int rotation = readExifRotationFromFile(rawPath);
-        String savedPath = saveNormalizedBitmap(context, sampled, rotation);
+        String savedPath = saveNormalizedBitmap(targetDir, prefix, maxEdge, sampled, rotation);
         deleteFileQuietly(rawPath);
         return savedPath;
     }
 
-    private static String saveNormalizedBitmap(Context context, Bitmap sampled, int rotation) throws IOException {
+    private static String saveNormalizedBitmap(File targetDir,
+                                               String prefix,
+                                               int maxEdge,
+                                               Bitmap sampled,
+                                               int rotation) throws IOException {
         Bitmap current = sampled;
         try {
             if (rotation != 0) {
@@ -156,8 +214,8 @@ public final class PhotoStore {
             int width = current.getWidth();
             int height = current.getHeight();
             int longest = Math.max(width, height);
-            if (longest > MAX_EDGE_PX) {
-                float scale = (float) MAX_EDGE_PX / longest;
+            if (longest > maxEdge) {
+                float scale = (float) maxEdge / longest;
                 int dstW = Math.max(1, Math.round(width * scale));
                 int dstH = Math.max(1, Math.round(height * scale));
                 Bitmap scaled = Bitmap.createScaledBitmap(current, dstW, dstH, true);
@@ -167,7 +225,7 @@ public final class PhotoStore {
                 }
             }
 
-            File outFile = new File(getAvatarsDir(context), "pet_" + System.currentTimeMillis() + ".jpg");
+            File outFile = new File(targetDir, prefix + System.currentTimeMillis() + ".jpg");
             try (FileOutputStream fos = new FileOutputStream(outFile)) {
                 current.compress(Bitmap.CompressFormat.JPEG, JPEG_QUALITY, fos);
                 fos.flush();

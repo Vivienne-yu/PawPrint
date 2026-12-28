@@ -93,6 +93,38 @@ public class PetDao {
         return list;
     }
 
+    public Pet queryByRemoteId(long ownerId, long remoteId) {
+        if (remoteId <= 0) {
+            return null;
+        }
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        try (Cursor cursor = db.query(
+                PetDbHelper.TABLE_PETS,
+                null,
+                "owner_id = ? AND remote_id = ?",
+                new String[]{String.valueOf(ownerId), String.valueOf(remoteId)},
+                null,
+                null,
+                null
+        )) {
+            if (cursor.moveToFirst()) {
+                return fromCursor(cursor);
+            }
+            return null;
+        }
+    }
+
+    public int updateShareMeta(long id, long remoteId, String shareCode, int memberCount) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("remote_id", remoteId);
+        cv.put("share_code", shareCode);
+        cv.put("is_shared", remoteId > 0 ? 1 : 0);
+        cv.put("member_count", Math.max(1, memberCount));
+        cv.put("updated_at", System.currentTimeMillis());
+        return db.update(PetDbHelper.TABLE_PETS, cv, "_id = ?", new String[]{String.valueOf(id)});
+    }
+
     public int countByOwner(long ownerId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         try (Cursor cursor = db.rawQuery(
@@ -109,6 +141,10 @@ public class PetDao {
     private ContentValues toValues(Pet pet, boolean includeCreatedAt) {
         ContentValues values = new ContentValues();
         values.put("owner_id", pet.ownerId);
+        values.put("remote_id", pet.remoteId);
+        values.put("share_code", pet.shareCode);
+        values.put("is_shared", pet.isShared ? 1 : 0);
+        values.put("member_count", Math.max(1, pet.memberCount));
         values.put("name", pet.name);
         values.put("species", pet.species);
         values.put("breed", pet.breed);
@@ -131,6 +167,14 @@ public class PetDao {
         Pet pet = new Pet();
         pet.id = c.getLong(c.getColumnIndexOrThrow("_id"));
         pet.ownerId = c.getLong(c.getColumnIndexOrThrow("owner_id"));
+        int remoteIdx = c.getColumnIndex("remote_id");
+        pet.remoteId = remoteIdx >= 0 ? c.getLong(remoteIdx) : 0L;
+        int codeIdx = c.getColumnIndex("share_code");
+        pet.shareCode = codeIdx >= 0 ? c.getString(codeIdx) : null;
+        int sharedIdx = c.getColumnIndex("is_shared");
+        pet.isShared = sharedIdx >= 0 && c.getInt(sharedIdx) == 1;
+        int memberIdx = c.getColumnIndex("member_count");
+        pet.memberCount = memberIdx >= 0 ? Math.max(1, c.getInt(memberIdx)) : 1;
         pet.name = c.getString(c.getColumnIndexOrThrow("name"));
         pet.species = c.getString(c.getColumnIndexOrThrow("species"));
         pet.breed = c.getString(c.getColumnIndexOrThrow("breed"));

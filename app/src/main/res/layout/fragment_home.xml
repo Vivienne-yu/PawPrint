@@ -60,6 +60,16 @@
             android:minHeight="46dp"
             android:paddingHorizontal="28dp"
             android:text="@string/home_empty_action" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_empty_join_shared"
+            style="@style/Widget.PawPrint.SoftButton"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:layout_marginTop="12dp"
+            android:paddingHorizontal="22dp"
+            android:text="@string/home_join_shared_btn"
+            android:textSize="13sp" />
     </LinearLayout>
 
     <!-- 宠物档案列表态（教材 2.4 ListView + BaseAdapter） -->
@@ -104,15 +114,28 @@
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_join_shared"
+                style="@style/Widget.PawPrint.SoftButton"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginEnd="8dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:paddingHorizontal="12dp"
+                android:text="@string/home_join_shared_short"
+                android:textSize="12.5sp" />
+
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btn_add_pet"
                 style="@style/Widget.PawPrint.PrimaryButton"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
-                android:paddingHorizontal="16dp"
+                android:paddingHorizontal="14dp"
                 android:text="@string/home_add_pet"
-                android:textSize="13sp" />
+                android:textSize="12.5sp" />
         </LinearLayout>
 
         <ListView

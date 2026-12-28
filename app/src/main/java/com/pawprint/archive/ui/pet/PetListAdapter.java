@@ -81,7 +81,10 @@ public class PetListAdapter extends BaseAdapter {
 
         Pet pet = items.get(position);
         holder.txtName.setText(pet.name);
-        holder.txtSpeciesBadge.setText(pet.species);
+        String badgeText = pet.isShared
+                ? pet.species + " · 共享" + Math.max(1, pet.memberCount) + "人"
+                : pet.species;
+        holder.txtSpeciesBadge.setText(badgeText);
 
         String breed = TextUtils.isEmpty(pet.breed)
                 ? context.getString(R.string.pet_detail_breed_unset)

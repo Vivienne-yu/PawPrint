@@ -42,6 +42,11 @@
         <item name="cornerSize">50%</item>
     </style>
 
+    <style name="ShapeAppearance.PawPrint.PhotoThumb" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+
     <!-- 鐒︾硸妫曞疄蹇冧富鎸夐挳锛氭彁鍗囧叏绔欐搷浣滅劍鐐癸紝鍛婂埆鐏版殫鈥滅鐢ㄦ劅鈥?-->
     <style name="Widget.PawPrint.PrimaryButton" parent="Widget.Material3.Button">
         <item name="backgroundTint">@color/primary_deep</item>

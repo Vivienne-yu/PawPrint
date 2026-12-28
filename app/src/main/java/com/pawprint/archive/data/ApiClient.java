@@ -85,6 +85,47 @@ public final class ApiClient {
         request("GET", path, null, token, callback);
     }
 
+    /** 供后台线程（DbExecutor）同步调用的 POST 方法。 */
+    public static Result postSync(String path, JSONObject body, String token) {
+        return execute("POST", path, body, token);
+    }
+
+    /** 供后台线程（DbExecutor）同步调用的 GET 方法。 */
+    public static Result getSync(String path, String token) {
+        return execute("GET", path, null, token);
+    }
+
+    /** 供后台线程下载共享宠物图片字节流。 */
+    public static byte[] downloadBytesSync(String path, String token) {
+        HttpURLConnection conn = null;
+        try {
+            conn = (HttpURLConnection) new URL(BASE_URL + path).openConnection();
+            conn.setRequestMethod("GET");
+            conn.setConnectTimeout(6000);
+            conn.setReadTimeout(12000);
+            if (token != null && !token.isEmpty()) {
+                conn.setRequestProperty("Authorization", "Bearer " + token);
+            }
+            if (conn.getResponseCode() != 200) {
+                return null;
+            }
+            try (InputStream in = conn.getInputStream(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+                byte[] buf = new byte[4096];
+                int n;
+                while ((n = in.read(buf)) != -1) {
+                    out.write(buf, 0, n);
+                }
+                return out.toByteArray();
+            }
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (conn != null) {
+                conn.disconnect();
+            }
+        }
+    }
+
     private static void request(String method, String path, JSONObject body, String token, Callback callback) {
         POOL.execute(() -> {
             Result result = execute(method, path, body, token);

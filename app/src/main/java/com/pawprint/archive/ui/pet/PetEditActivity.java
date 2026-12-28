@@ -29,6 +29,7 @@ import com.pawprint.archive.R;
 import com.pawprint.archive.data.PermissionHelper;
 import com.pawprint.archive.data.PhotoStore;
 import com.pawprint.archive.data.SessionManager;
+import com.pawprint.archive.data.SharedSyncManager;
 import com.pawprint.archive.data.db.DbExecutor;
 import com.pawprint.archive.data.db.PetDao;
 import com.pawprint.archive.data.model.Pet;
@@ -481,14 +482,30 @@ public class PetEditActivity extends AppCompatActivity {
                 ? originalAvatarPath
                 : null;
 
+        boolean avatarChanged = !TextUtils.equals(originalAvatarPath, currentAvatarPath);
         setBusy(true);
+        // 返回码：>0 宠物 id；-1 本地保存失败；-2 服务端拒绝（无权限）；-3 已存本地但没同步上
+        final String[] syncMsg = new String[1];
         DbExecutor.run(() -> {
             if (pet.id > 0) {
+                boolean syncPending = false;
+                if (pet.isShared && pet.remoteId > 0) {
+                    SharedSyncManager.SyncResult sync = SharedSyncManager.pushPetUpdate(
+                            getApplicationContext(), pet, avatarChanged);
+                    if (sync != null && sync.denied) {
+                        syncMsg[0] = sync.message;
+                        return -2L;
+                    }
+                    syncPending = (sync != null && !sync.ok);
+                }
                 int rows = petDao.update(pet);
                 if (rows > 0 && oldPathToClean != null) {
                     PhotoStore.deleteFileQuietly(oldPathToClean);
                 }
-                return rows > 0 ? pet.id : -1L;
+                if (rows <= 0) {
+                    return -1L;
+                }
+                return syncPending ? -3L : pet.id;
             }
             return petDao.insert(pet);
         }, savedId -> {
@@ -496,12 +513,22 @@ public class PetEditActivity extends AppCompatActivity {
                 return;
             }
             setBusy(false);
+            if (savedId != null && savedId == -2L) {
+                showError(syncMsg[0]);
+                return;
+            }
+            boolean syncPending = (savedId != null && savedId == -3L);
+            if (syncPending) {
+                savedId = pet.id;
+            }
             if (savedId == null || savedId <= 0) {
                 showError(getString(R.string.pet_edit_save_failed));
                 return;
             }
             savedSuccessfully = true;
-            Toast.makeText(this, R.string.pet_edit_saved, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,
+                    syncPending ? R.string.shared_saved_local_pending : R.string.pet_edit_saved,
+                    Toast.LENGTH_LONG).show();
             Intent data = new Intent();
             data.putExtra(EXTRA_PET_ID, savedId);
             setResult(RESULT_OK, data);
